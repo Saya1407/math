@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Математика 6 класс: задачи из жизни</title>
+<meta name="claude:search" content="Тренажёр по математике для 6 класса школ Казахстана. Задачи с жизненными примерами: скидки в тенге, пропорции, дроби, отрицательные числа, НОК, уравнения. Каждый раз новые числа, подсказки, звёзды и уровни, раздел с советами для родителей.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Unbounded:wght@600&display=swap">
+<style>
+:root{--bg:#eaf5f8;--card:#fff;--tx:#10263a;--mut:#53697c;--ac:#0090ad;--gold:#f4b400;--ok:#13873f;--bad:#c62828;--bd:#cfe2ea;--soft:#dff1f6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b27;--card:#172b3b;--tx:#e8f2f7;--mut:#9db4c3;--ac:#3cc3df;--gold:#ffc933;--ok:#4cd07d;--bad:#ff7b7b;--bd:#274459;--soft:#1d3a4e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b27;--card:#172b3b;--tx:#e8f2f7;--mut:#9db4c3;--ac:#3cc3df;--gold:#ffc933;--ok:#4cd07d;--bad:#ff7b7b;--bd:#274459;--soft:#1d3a4e;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 17px/1.55 Nunito,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1,h2{font-family:Unbounded,Nunito,sans-serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(22px,5vw,32px)}h2{font-size:clamp(18px,4vw,24px)}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:8px 0 18px}
+.sub{color:var(--mut);margin:4px 0 0}
+.stat{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:8px 14px;font-weight:800;text-align:center}
+.stat small{display:block;color:var(--mut);font-weight:700}
+nav{display:flex;gap:8px;margin-bottom:16px}
+nav button,.btn{font:800 16px Nunito,sans-serif;border:2px solid var(--ac);background:transparent;color:var(--ac);border-radius:12px;padding:10px 16px;cursor:pointer}
+nav button.on,.btn.main{background:var(--ac);color:#fff}
+html[data-theme="dark"] nav button.on,html[data-theme="dark"] .btn.main{color:#06202b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on,:root:not([data-theme="light"]) .btn.main{color:#06202b}}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:16px;cursor:pointer;color:var(--tx);font:inherit}
+.tile:hover{border-color:var(--ac)}
+.tile .ic{font-size:34px}.tile b{display:block;font-size:19px;margin:4px 0}
+.tile span{color:var(--mut);font-size:15px}
+.bar{height:8px;background:var(--soft);border-radius:8px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.box{background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:18px;margin-bottom:14px}
+.life{background:var(--soft);border-left:6px solid var(--gold);border-radius:12px;padding:12px 14px;margin-top:10px}
+.task{font-size:19px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+input{font:800 20px Nunito,sans-serif;width:150px;padding:10px 12px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+.fb{margin-top:12px;font-weight:800}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.hint{margin-top:10px;color:var(--mut)}
+.back{margin-bottom:12px}
+ul.tips{padding-left:20px}ul.tips li{margin-bottom:8px}
+.chip{font:800 15px Nunito,sans-serif;min-width:44px;padding:6px 10px;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);cursor:pointer}.chip.cur{border-color:var(--ac);background:var(--soft)}.btn:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>Математика 6 класс</h1><p class="sub">Задачи из жизни: тенге, скидки, погода, автобусы</p></div>
+ <div class="stat"><span id="stars">⭐ 0</span><small id="lvl">Новичок</small></div>
+</header>
+<nav><button id="t1" class="on" onclick="tab(1)">Тренажёр</button><button id="t2" onclick="tab(2)">Родителям</button></nav>
+<div id="app"></div>
+</main>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)];
+const gcd=(a,b)=>b?gcd(b,a%b):a,fmt=n=>n.toLocaleString('ru-RU');
+const N=['Айдар','Асель','Данияр','Мадина','Ерлан','Динара','Тимур','Жанна'];
+const T=[
+{n:'Проценты и скидки',ic:'🏷️',th:'Процент — это одна сотая часть числа. <b>Способ для любого процента:</b><br>1) Найди 1%: раздели число на 100.<br>2) Умножь на нужное количество процентов.<br>Пример: скидка 33% на 2 000 ₸. 1% = 2 000 : 100 = 20 ₸. 33% = 20 × 33 = 660 ₸. Платим 2 000 − 660 = 1 340 ₸.<br>Лёгкие случаи: 10% — делим на 10, 50% — на 2, 25% — на 4.',life:'Скидки в магазине, «красная цена», кешбэк, налоги.',
+ g(){const p=R(5,40)*100,d=P([10,20,25,30,33,15,40,50]),s=p*d/100,n=P(N);return{q:`${n} увидел кроссовки за ${fmt(p)} ₸ со скидкой ${d}%. Сколько тенге нужно заплатить?`,a:p-s,u:'₸',h:`1% = ${fmt(p)} : 100 = ${fmt(p/100)} ₸. ${d}% = ${fmt(p/100)} × ${d} = ${fmt(s)} ₸ (это скидка). Платим: ${fmt(p)} − ${fmt(s)} = ${fmt(p-s)} ₸.`}}},
+{n:'Дроби',ic:'🍕',th:'Чтобы найти a/b от числа, делим число на b и умножаем на a.',life:'Пицца на всех, рецепты, время (¼ часа = 15 минут), игры.',
+ g(){const[c,ds]=P([[24,[2,3,4,6,8]],[30,[2,3,5,6,10]]]),d=P(ds),k=R(1,d-1),n=P(N);return{q:`В классе ${c} учеников. ${k}/${d} класса ходят на секцию футбола. Сколько учеников ходят на футбол? (Спросим про ${n}: он тоже считает!)`,a:c/d*k,u:'уч.',h:`${c} : ${d} = ${c/d}, затем ${c/d} × ${k} = ${c/d*k}.`}}},
+{n:'Пропорции и масштаб',ic:'🗺️',th:'Если величины связаны прямо, то во сколько раз больше одна, во столько же больше и другая. Сначала найдите «на одного» или «на 1 см».',life:'Рецепты на разное число гостей, карты, расстояния, чертежи.',
+ g(){if(R(0,1)){const q=P([50,75,100,125,150]),n=R(6,12);return{q:`Для бешбармака на 4 человека нужно ${q*4} г мяса. Сколько граммов мяса нужно на ${n} человек?`,a:q*n,u:'г',h:`На одного: ${q*4} : 4 = ${q} г. На ${n}: ${q} × ${n} = ${q*n} г.`}}
+ const k=P([5,10,20,50]),x=R(3,15);return{q:`На карте Казахстана 1 см равен ${k} км. Расстояние между двумя городами на карте ${x} см. Сколько это километров?`,a:k*x,u:'км',h:`${x} × ${k} = ${k*x} км.`}}},
+{n:'Отрицательные числа',ic:'🌡️',th:'Ниже нуля — отрицательные числа. Тепло +, холод −. Разница = большее − меньшее, а вычитание отрицательного — это прибавление.',life:'Температура, высота над уровнем моря и глубина, долг и баланс на карте.',
+ g(){if(R(0,1)){const t=R(-25,-5),u=R(8,20);return{q:`Утром в Өскемене было ${t}°C, к обеду потеплело на ${u}°. Сколько градусов стало?`,a:t+u,u:'°C',h:`${t} + ${u} = ${t+u}. Идём по шкале вверх от ${t}.`}}
+ const a=R(-25,-5),b=R(2,15);return{q:`В Өскемене ${a}°C, а в Туркестане +${b}°C. На сколько градусов в Туркестане теплее?`,a:b-a,u:'°',h:`${b} − (${a}) = ${b} + ${-a} = ${b-a}.`}}},
+{n:'НОД и НОК',ic:'🚌',th:'НОК — наименьшее число, которое делится на оба числа. НОД — наибольшее число, на которое делятся оба числа.',life:'Расписание транспорта, раздача подарков поровну, плитка на полу.',
+ g(){const[a,b]=P([[6,8],[4,10],[6,9],[12,18],[8,12],[10,15]]);if(R(0,1))return{q:`Два автобуса отправляются от остановки каждые ${a} и ${b} минут. В 8:00 они уехали вместе. Через сколько минут они снова отправятся одновременно?`,a:a*b/gcd(a,b),u:'мин',h:`Это НОК(${a}, ${b}). Выписываем кратные: ${a}, ${2*a}, ${3*a}… ищем общее с кратными ${b}. Ответ ${a*b/gcd(a,b)}.`};
+ const x=a*2,y=b*2;return{q:`Есть ${x} конфет и ${y} печенек. Мама хочет сделать одинаковые подарки так, чтобы ничего не осталось. Какое наибольшее число подарков можно сделать?`,a:gcd(x,y),u:'шт.',h:`Это НОД(${x}, ${y}) = ${gcd(x,y)}.`}}},
+{n:'Уравнения',ic:'⚖️',th:'Уравнение — это весы. Что делаем с одной стороной, делаем и с другой. Сначала убираем лишнее слагаемое, потом делим.',life:'Покупки, где известна общая сумма, но неизвестно количество.',
+ g(){const p=P([150,200,250,300,400]),x=R(3,9),c=P([100,200,300,500]),s=p*x+c,n=P(N);return{q:`${n} купил несколько тетрадей по ${p} ₸ и ручку за ${c} ₸. Всего он заплатил ${fmt(s)} ₸. Сколько тетрадей он купил? (Подсказка: ${p}·x + ${c} = ${fmt(s)})`,a:x,u:'шт.',h:`${p}·x = ${fmt(s)} − ${c} = ${fmt(s-c)}, значит x = ${fmt(s-c)} : ${p} = ${x}.`}}},
+{n:'Выражения и коэффициент',ic:'🔤',th:'Алгебраическое выражение — запись с буквами и числами, например 5a + 3. Буква обозначает число, которое может меняться. <b>Коэффициент</b> — число, на которое умножена буква: в 5a коэффициент 5, в a коэффициент 1, в −3b коэффициент −3.<br><b>Подобные слагаемые</b> — слагаемые с одной и той же буквой. Их можно складывать: 3a + 5a = 8a (складываем только коэффициенты).<br><b>Значение выражения:</b> подставь число вместо буквы. Если a = 4, то 5a + 3 = 5·4 + 3 = 23.',life:'Формулы цены: «цена за штуку × количество», тариф сотовой связи, такси (посадка + цена за километр).',
+ g(){const v=R(0,5),k=P([80,100,120,150]),c=P([200,300,400]),m=R(3,12),a=R(2,9),b=R(2,9);
+ if(v==0)return{q:`Такси берёт ${c} ₸ за посадку и ${k} ₸ за каждый километр. Стоимость поездки на x км: ${k}x + ${c}. Чему равен коэффициент при x?`,a:k,u:'',h:`Коэффициент — число, на которое умножена буква. В ${k}x это число ${k}: цена одного километра.`};
+ if(v==1)return{q:`Стоимость поездки на такси: ${k}x + ${c} ₸, где x — число километров. Сколько стоит поездка на ${m} км?`,a:k*m+c,u:'₸',h:`Подставляем x = ${m}: ${k}·${m} + ${c} = ${k*m} + ${c} = ${k*m+c}.`};
+ if(v==2)return{q:`Упрости выражение ${a}x + ${b}x. Чему равен коэффициент при x в ответе? (Например: ${a} пачек печенья по x ₸ и ещё ${b} пачек по x ₸.)`,a:a+b,u:'',h:`Подобные слагаемые: складываем коэффициенты: ${a} + ${b} = ${a+b}, получаем ${a+b}x.`};
+ if(v==4)return{q:`Чему равен коэффициент при b в выражении −${a}b + ${c}?`,a:-a,u:'',h:`Коэффициент — число перед буквой вместе со знаком. Перед b стоит −${a}, значит коэффициент равен −${a}.`};
+ if(v==5)return{q:`Упрости выражение ${a+b}x − ${b}x. Чему равен коэффициент при x в ответе?`,a:a,u:'',h:`Вычитаем коэффициенты: ${a+b} − ${b} = ${a}, получаем ${a}x.`};
+ const px=P([100,150,200]),py=P([50,60,80]);return{q:`Тетрадь стоит x ₸, ручка стоит y ₸. Выражение ${a}x + ${b}y — цена ${a} тетрадей и ${b} ручек. Найди значение выражения при x = ${px}, y = ${py}.`,a:a*px+b*py,u:'₸',h:`${a}·${px} + ${b}·${py} = ${a*px} + ${b*py} = ${a*px+b*py}.`}}},
+{n:'Функции и коэффициент',ic:'📈',th:'Функция показывает, как одна величина зависит от другой. В формуле y = kx + b мы выбираем x и считаем y. <b>Коэффициент k</b> показывает, на сколько меняется y, когда x увеличивается на 1. Число b — это y при x = 0 (стартовая сумма). Если k отрицательный, y уменьшается.<br>Пример: такси y = 100x + 300. При x = 5: y = 100·5 + 300 = 800 ₸. Каждый новый километр добавляет k = 100 ₸.<br>Чтобы найти x, когда известен y, решаем уравнение: 100x + 300 = 800, значит 100x = 500 и x = 5.',life:'Тарифы такси и интернета, заработок за часы, сгорающая свеча, наполнение бассейна.',
+ g(){const v=R(0,5),k=P([20,30,50,60,100,120]),b=P([100,200,300,500]),x=R(2,9),n=R(2,5);
+ if(v==0)return{q:`Мобильный тариф: стоимость разговора y = ${k}x ₸, где x — минуты. Сколько стоит разговор на ${x} мин?`,a:k*x,u:'₸',h:`y = ${k}·${x} = ${k*x}.`};
+ if(v==1)return{q:`Курьер за ${x} ч работы заработал ${fmt(k*x)} ₸. Заработок задаётся формулой y = kx, где x — часы. Найди коэффициент k (сколько тенге за час).`,a:k,u:'₸/ч',h:`k = y : x = ${fmt(k*x)} : ${x} = ${k}.`};
+ if(v==2)return{q:`Тариф интернета: y = ${k}x + ${b} ₸, где x — число гигабайт. Сколько платить за ${x} ГБ?`,a:k*x+b,u:'₸',h:`y = ${k}·${x} + ${b} = ${k*x} + ${b} = ${k*x+b}.`};
+ if(v==3)return{q:`Такси: y = ${k}x + ${b} ₸, где x — километры. Поездка стоила ${fmt(k*x+b)} ₸. Сколько километров проехали?`,a:x,u:'км',h:`${k}x + ${b} = ${fmt(k*x+b)}, значит ${k}x = ${fmt(k*x)} и x = ${x}.`};
+ if(v==4)return{q:`В формуле y = ${k}x + ${b} значение x увеличили на ${n}. На сколько изменилось y?`,a:k*n,u:'',h:`Коэффициент ${k} показывает, на сколько меняется y при увеличении x на 1. На ${n}: ${k} × ${n} = ${k*n}.`};
+ const H=P([20,24,30]),r=P([2,3,4]),t=R(2,5);return{q:`Свеча высотой ${H} см сгорает на ${r} см каждый час. Высота после x часов: y = ${H} − ${r}x. Какая высота будет через ${t} ч?`,a:H-r*t,u:'см',h:`y = ${H} − ${r}·${t} = ${H} − ${r*t} = ${H-r*t}. Коэффициент при x равен −${r}: высота уменьшается.`}}}
+];
+let S={stars:0,done:{}},cur=null,tk=null,H=[],pos=-1,HS={};
+try{const v=localStorage.getItem('m6');if(v)S=JSON.parse(v)}catch(e){}
+function save(){try{localStorage.setItem('m6',JSON.stringify(S))}catch(e){}}
+function head(){const s=S.stars;document.getElementById('stars').textContent='⭐ '+s;document.getElementById('lvl').textContent=s>=60?'Математический гуру':s>=30?'Мастер':s>=10?'Знаток':'Новичок'}
+function tab(i){document.getElementById('t1').className=i==1?'on':'';document.getElementById('t2').className=i==2?'on':'';i==1?(cur=null,home()):parents()}
+function home(){head();document.getElementById('app').innerHTML='<div class="grid">'+T.map((t,i)=>{const d=S.done[i]||0;return`<button class="tile" onclick="open_(${i})"><span class="ic">${t.ic}</span><b>${t.n}</b><span>${t.life}</span><div class="bar"><i style="width:${Math.min(100,d*10)}%"></i></div><span>Решено: ${d}</span></button>`}).join('')+'</div>'}
+function open_(i){cur=i;H=HS[i]||(HS[i]=[]);pos=H.length-1;pos<0?nxt():show()}
+function nxt(){if(pos<H.length-1)pos++;else{H.push({tk:T[cur].g(),hinted:false,solved:false,val:'',fb:'',fbc:''});pos=H.length-1}show()}
+function prev(){if(pos>0){pos--;show()}}
+function go(j){pos=j;show()}
+function show(){const t=T[cur],e=H[pos];tk=e.tk;
+document.getElementById('app').innerHTML=`<button class="btn back" onclick="tab(1)">← Все темы</button><div class="box"><h2>${t.ic} ${t.n}</h2><p>${t.th}</p><div class="life"><b>Где это в жизни:</b> ${t.life}</div></div><div class="box"><div class="task">${tk.q}</div><div class="row"><input id="ans" inputmode="decimal" aria-label="Ответ" placeholder="Ответ" value="${e.val}" ${e.solved?'readonly':''} onkeydown="if(event.key==='Enter')chk()"><span>${tk.u}</span><button class="btn main" onclick="chk()">Проверить</button><button class="btn" onclick="hint()">Подсказка</button></div><div id="fb" class="fb ${e.fbc}" aria-live="polite">${e.fb}</div><div id="hn" class="hint">${e.hinted?'Разбор: '+tk.h:''}</div><div class="row"><button class="btn" onclick="prev()" ${pos?'':'disabled'}>← Предыдущая</button><button class="btn main" onclick="nxt()">${pos<H.length-1?'Следующая →':'Новая задача'}</button></div><div class="row" aria-label="История задач">${H.map((x,j)=>`<button class="chip${j==pos?' cur':''}" onclick="go(${j})">${j+1}${x.solved?' ✓':x.fbc=='bad'?' ✗':''}</button>`).join('')}</div></div>`;
+document.getElementById('ans').focus()}
+function hint(){H[pos].hinted=true;document.getElementById('hn').textContent='Разбор: '+tk.h}
+function chk(){const e=H[pos];if(e.solved)return;const f=document.getElementById('fb'),raw=document.getElementById('ans').value,v=parseFloat(raw.replace(',','.').replace('−','-'));e.val=raw.replace(/[^0-9.,\-−]/g,'');
+if(isNaN(v)){f.className='fb bad';f.textContent='Впишите число.';return}
+if(Math.abs(v-tk.a)<0.01){e.solved=true;const g=e.hinted?1:2;S.stars+=g;S.done[cur]=(S.done[cur]||0)+1;save();head();e.fbc='ok';e.fb=P(['Верно! ','Отлично! ','Так держать! '])+'+'+g+' ⭐';f.className='fb ok';f.textContent=e.fb;show()}
+else{e.fbc='bad';e.fb='Пока не то. Перечитай условие или нажми «Подсказка».';f.className='fb bad';f.textContent=e.fb;show()}}
+function parents(){document.getElementById('app').innerHTML=`<div class="box"><h2>Как заинтересовать ребёнка</h2><ul class="tips">
+<li><b>Считайте вместе в жизни.</b> В магазине пусть ребёнок сам считает цену со скидкой и сдачу. На кухне пусть пересчитывает рецепт на гостей.</li>
+<li><b>Дайте настоящие деньги.</b> Карманные деньги или цель накопить на игру: сколько недель копить, если откладывать 500 ₸ в неделю?</li>
+<li><b>Сначала вопрос, потом объяснение.</b> Спросите: «Как ты думаешь, как это посчитать?» Даже неверная идея — хорошая точка входа.</li>
+<li><b>Коротко, но каждый день.</b> 15 минут ежедневно работают лучше, чем два часа в выходные.</li>
+<li><b>Хвалите усилие, а не оценку.</b> Ошибка — нормальная часть решения. Разберите её вместе: где именно сбилась мысль?</li>
+<li><b>Привяжите к интересам.</b> Футбол — статистика и дроби; Roblox/Minecraft — координаты и объём; путешествия — скорость, время и расстояние.</li></ul></div>
+<div class="box"><h2>Мини-проекты на выходные</h2><ul class="tips">
+<li><b>Бюджет поездки:</b> например, в Алматы или Астану: билеты, питание, развлечения. Сколько всего? Что можно сэкономить на 20%?</li>
+<li><b>Магазин дома:</b> ребёнок «продавец», вы — покупатель со скидочной картой.</li>
+<li><b>Температура недели:</b> записывать погоду и считать, на сколько градусов холоднее или теплее каждый день.</li></ul></div>
+<div class="box"><b>Важно:</b> темы подобраны по типичной программе 6 класса, но порядок и сроки у каждой школы свои. Сверяйте с учебником и темой текущей четверти.</div>`}
+home();
+</script>
+</body>
+</html>
